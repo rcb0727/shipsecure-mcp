@@ -2,6 +2,22 @@
 
 All notable changes to shipsecure-mcp are recorded here. Versions follow [semantic versioning](https://semver.org): patch for fixes, minor when the product changes shape, major when something breaks.
 
+## [0.2.1] - 2026-12-06
+
+### Security
+
+- **cross-spawn 7.1.2 and hono 4.13.23.** cross-spawn 7.0.6 has two critical command injection advisories and a high argument injection advisory (CVE-2026-137197, CVE-2026-137198, CVE-2026-137199); the direct dependency now asks for 7.1.1 or later. The MCP SDK pulled in hono 4.13.16, which has four medium advisories (CVE-2026-137483 to CVE-2026-137486); an override keeps it at 4.13.18 or later. No tool changes.
+- **A development-only vite advisory is closed. Nothing in the published package changes.** vite moves from 8.3.8 to 8.4.1 under vitest (CVE-2026-140098, GHSA-qppr-rxr4-jjq2), and rolldown and postcss move with it. Only the test runner uses vite. picomatch 4.0.7 (CVE-2026-138148), also used only by the test runner, has no fixed release yet.
+
+### Changed
+
+- **The npm approval link arrives sooner and is never hidden.** Before staging, shipsecure-mcp fills npx's cache for the npm version it uses, so the first npm call is not the slow one. A read that fails once in a way that passes (a cache file that was not there yet, a dropped connection, a 502, 503 or 504 from the registry) is now tried again, up to twice, instead of stopping the ship; a publish or an approval is never tried again, and a failure that stays (an unknown command, a refused sign-in, a missing package) is shown as it is. While an approval link waits for its tap, a call returns after one short round with the live link first and how old it is, and a link close to the five minutes npm gives it is replaced with a new one that says it replaces the old one. `ship_run` waits at most 120 seconds per call by default.
+- **The verification report names the route the ship used.** Its publishing route follows the route asked for, not only the project's setting.
+
+- Development tooling: vitest 5.1.2 and newer Node type definitions.
+
+- Development tooling: newer Node type definitions.
+
 ## [0.2.0] - 2026-11-27
 
 ### Added
