@@ -2,6 +2,12 @@
 
 All notable changes to shipsecure-mcp are recorded here. Versions follow [semantic versioning](https://semver.org): patch for fixes, minor when the product changes shape, major when something breaks.
 
+## [0.2.3] - 2026-12-23
+
+### Security
+
+- **hono 4.13.26 or later.** The MCP SDK pulled in hono 4.13.23, which has a medium input-validation advisory (CVE-2026-154431, GHSA-fchq-xxfc-3c5m); the override now asks for 4.13.26 or later. shipsecure-mcp serves over stdio and does not load hono's server code. No tool changes.
+
 ## [0.2.2] - 2026-12-21
 
 ### Fixed
